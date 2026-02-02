@@ -8,17 +8,16 @@ This library provides a VCDIFF decoder that can decode delta files created accor
 
 ## Features
 
-- **RFC 3284 Compliant**: Full implementation of the VCDIFF decoding specification
-- **Comprehensive Validation**: Support for all VCDIFF instruction types (ADD, COPY, RUN)
-- **Address Caching**: Efficient decoding with proper address cache implementation
-- **Checksum Validation**: Full Adler-32 checksum validation support
+- **RFC 3284 Compliant**: Full implementation of the VCDIFF decoding specification including support for all VCDIFF instruction types (ADD, COPY, RUN)
+- **Address Caching**: Efficient decoding with address cache implementation
+- **Checksum Validation**: Adler-32 checksum validation support
 - **Robust Error Handling**: Detailed error messages for debugging malformed files
 - **Extensive Testing**: 85 test cases with reference test suite validation
 
 ## Limitations
 
 - **Application Headers**: This implementation does not handle application header information
-- **Secondary Compression**: This decoder does not support secondary compression (e.g., gzip, bzip2)
+- **Secondary Compression**: This decoder does not support secondary compression (eg, gzip, bzip2)
 - **Custom Code Tables**: This decoder does not support custom instruction code tables
 - **Compatibility**: Works with VCDIFF deltas created using `xdelta3 -e -S -A` (no secondary compression, no application header)
 
@@ -139,20 +138,7 @@ Creates a new decoder instance with the specified source data. Useful for decodi
 
 ## Testing
 
-This implementation has been extensively tested with **100 total test cases**:
-
-### Integration Tests (85 tests)
-- **32 Targeted Positive Tests**: Exercise specific functionality (basic operations, varint boundaries, code table entries, etc.)
-- **33 Targeted Negative Tests**: Validate proper error handling for malformed input
-- **20 General Positive Tests**: Test with real-world binary and JSON data modifications
-
-### Fuzz Tests (15 tests)
-- **Random Byte Fuzzing**: 1,500+ iterations with random data
-- **Mutation-Based Fuzzing**: ~750 mutations of valid deltas
-- **Structure-Aware Fuzzing**: Malformed VCDIFF structures
-- **Boundary Condition Fuzzing**: Edge cases and maximum values
-
-See [FUZZING.md](FUZZING.md) for detailed fuzzing documentation.
+This implementation has been tested via a combination of the tests in https://github.com/ably/vcdiff-tests plus fuzz tests.See [FUZZING.md](FUZZING.md) for detailed fuzzing documentation.
 
 Run tests:
 
@@ -167,22 +153,9 @@ dart test test/vcdiff_test.dart
 dart test test/fuzz_test.dart
 ```
 
-## Implementation Details
-
-The decoder follows a clean architecture with separate components:
-
-- **Varint Reader**: Variable-length integer decoding (RFC 3284 Section 2)
-- **Adler32**: Checksum computation for VCD_ADLER32 extension
-- **Code Table**: Default RFC 3284 instruction code table (256 entries)
-- **Address Cache**: Efficient address decoding with near/same caches
-- **Parser**: Header and window structure parsing
-- **Decoder**: Instruction execution (ADD, COPY, RUN)
-
-All numeric values are defined as named constants with RFC section references for maintainability.
-
 ## Creating VCDIFF Deltas
 
-This is a decoder-only library. To create VCDIFF delta files, use tools like xdelta3:
+This is a decoder-only library. To create compatible VCDIFF delta files, use tools such as [xdelta3](https://github.com/xorgy/xdelta3):
 
 ```bash
 # Create a VCDIFF delta (compatible with this decoder)
@@ -199,9 +172,152 @@ This project is licensed under the Apache 2 License.
 ## References
 
 - [RFC 3284: The VCDIFF Generic Differencing and Compression Data Format](https://tools.ietf.org/html/rfc3284)
-- [xdelta3: VCDIFF binary diff tool](https://github.com/jmacd/xdelta)
+- [xdelta3: VCDIFF binary diff tool](https://github.com/xorgy/xdelta3)
 - [VCDIFF Test Suite](https://github.com/ably-forks/vcdiff-tests)
 
 ## Contributing
 
-Contributions are welcome. Please feel free to submit issues or pull requests.
+Contributions are welcomed. Please follow these guidelines.
+
+### Getting Started
+
+1. **Fork the repository** on GitHub
+2. **Clone your fork** with submodules:
+   ```bash
+   git clone --recursive https://github.com/YOUR_USERNAME/vcdiff-dart.git
+   cd vcdiff-dart/vcdiff
+   ```
+3. **Install dependencies**:
+   ```bash
+   dart pub get
+   ```
+4. **Create a feature branch**:
+   ```bash
+   git checkout -b feature/your-feature-name
+   ```
+5. **Make your changes** and commit them with clear messages
+6. **Run tests** to ensure everything works:
+   ```bash
+   dart test
+   ```
+7. **Submit a pull request** to the main repository
+
+### Development Standards
+
+#### Code Style
+- Follow [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines
+- Use `dart format .` to format code automatically
+- Keep functions focused and well-documented
+- Use descriptive variable and function names
+
+#### Testing
+- Write tests for all new features and bug fixes
+- Ensure all existing tests pass before submitting
+- Add fuzz tests for complex parsing logic
+- Aim for >90% code coverage
+
+#### Documentation
+- Update README.md for API changes
+- Add dartdoc comments for public APIs
+- Update CHANGELOG.md following [Keep a Changelog](https://keepachangelog.com/)
+- Include code examples for new features
+
+#### Commit Messages
+- Use clear, descriptive commit messages
+- Format: `type: description` (e.g., `feat: add support for custom code tables`)
+- Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`
+
+### Pre-submission Checklist
+
+Before submitting your pull request, verify:
+
+- [ ] `dart analyze` passes with no warnings
+- [ ] `dart format .` has been run
+- [ ] `dart test` passes all tests (100/100)
+- [ ] New code has test coverage
+- [ ] Documentation is updated
+- [ ] CHANGELOG.md is updated
+- [ ] Commit messages are clear and descriptive
+
+Run all checks at once:
+```bash
+dart analyze && dart format . && dart test
+```
+
+### Reporting Issues
+
+When reporting bugs, please include:
+
+- **Dart version**: Output of `dart --version`
+- **Operating system**: e.g., macOS 14.0, Ubuntu 22.04
+- **Minimal reproduction**: Smallest code that reproduces the issue
+- **Expected behavior**: What should happen
+- **Actual behavior**: What actually happens
+- **Sample files**: VCDIFF delta files if applicable (attach or link)
+
+Example:
+```dart
+import 'package:vcdiff/vcdiff.dart';
+
+void main() {
+  final source = Uint8List.fromList([1, 2, 3]);
+  final delta = Uint8List.fromList([...]); // Your delta
+  
+  // Expected: Should decode successfully
+  // Actual: Throws InvalidFormatException
+  final result = decode(source, delta);
+}
+```
+
+### Feature Requests
+
+When requesting new features:
+
+1. **Check existing issues** to avoid duplicates
+2. **Describe the use case**: Why is this feature needed?
+3. **Reference RFC 3284** if the feature relates to the spec
+4. **Consider backwards compatibility**: Will this break existing code?
+5. **Propose an API**: What should the interface look like?
+
+Example:
+```
+Title: Add support for VCD_CODETABLE (custom code tables)
+
+Use case: Need to decode VCDIFF files with custom instruction tables
+from a specific encoder.
+
+RFC reference: RFC 3284 Section 7 (Application-Defined Code Tables)
+
+Proposed API:
+```dart
+final codeTable = CodeTable.fromBytes(customTableData);
+final decoder = Decoder(source, codeTable: codeTable);
+```
+
+Impact: This is a new optional feature, no breaking changes.
+```
+
+### Development Setup
+
+#### Running Tests Continuously
+```bash
+dart test --watch
+```
+
+#### Running Specific Tests
+```bash
+dart test --name "varint"
+dart test test/fuzz_test.dart
+```
+
+#### Generating Coverage
+```bash
+dart test --coverage=coverage
+dart pub global activate coverage
+dart pub global run coverage:format_coverage \
+  --lcov \
+  --in=coverage \
+  --out=coverage.lcov \
+  --packages=.dart_tool/package_config.json \
+  --report-on=lib
+```
