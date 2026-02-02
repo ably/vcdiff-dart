@@ -1,0 +1,11 @@
+name: vcdiff
+description: VCDIFF (RFC 3284) decoder implementation in Dart for efficient binary differencing and compression.
+version: 0.1.0
+repository: https://github.com/ably-forks/vcdiff-dart
+
+environment:
+  sdk: ^3.0.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.6
