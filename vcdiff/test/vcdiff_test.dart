@@ -128,23 +128,42 @@ void main() {
     });
 
     group('Targeted Negative Tests', () {
-      final negativeTests = [
-        'add_data_overrun',
-        'add_size_truncated',
-        'copy_address_oob',
-        'copy_no_source',
-        'data_section_too_short',
+      // Tests that should throw InvalidMagicException
+      final invalidMagicTests = [
         'invalid-header',
-        'invalid_cache_mode',
         'invalid_magic_0',
         'invalid_magic_1',
         'invalid_magic_2',
         'invalid_magic_3',
+      ];
+
+      // Tests that should throw InvalidVersionException
+      final invalidVersionTests = [
         'invalid_version',
-        'invalid_window_indicator',
-        'missing_data_section',
+      ];
+
+      // Tests that should throw InvalidFormatException
+      final invalidFormatTests = [
+        'copy_address_oob',
+        'invalid_cache_mode',
         'missing_header_indicator',
         'missing_version',
+        'truncated_magic_0_bytes',
+        'truncated_magic_1_bytes',
+        'truncated_magic_2_bytes',
+        'truncated_magic_3_bytes',
+        'truncated_source_length',
+        'uninitialized_near_cache',
+      ];
+
+      // Tests that should throw CorruptedDataException
+      final corruptedDataTests = [
+        'add_data_overrun',
+        'add_size_truncated',
+        'copy_no_source',
+        'data_section_too_short',
+        'invalid_window_indicator',
+        'missing_data_section',
         'missing_window_indicator',
         'run_missing_data',
         'second_window_truncated',
@@ -153,35 +172,63 @@ void main() {
         'truncated_data_length',
         'truncated_delta_length',
         'truncated_instructions_length',
-        'truncated_magic_0_bytes',
-        'truncated_magic_1_bytes',
-        'truncated_magic_2_bytes',
-        'truncated_magic_3_bytes',
-        'truncated_source_length',
         'truncated_source_position',
         'truncated_target_length',
-        'uninitialized_near_cache',
         'unterminated_varint',
       ];
 
-      for (final testName in negativeTests) {
-        test(testName, () {
+      for (final testName in invalidMagicTests) {
+        test('$testName throws InvalidMagicException', () {
           final testPath = '$testSuitePath/targeted-negative/$testName';
-
-          final sourceFile = File('$testPath/source');
-          final deltaFile = File('$testPath/delta.vcdiff');
-
-          if (!sourceFile.existsSync() || !deltaFile.existsSync()) {
-            fail('Test files not found for $testName');
-          }
-
-          final source = sourceFile.readAsBytesSync();
-          final delta = deltaFile.readAsBytesSync();
+          final source = File('$testPath/source').readAsBytesSync();
+          final delta = File('$testPath/delta.vcdiff').readAsBytesSync();
 
           expect(
             () => decode(source, delta),
-            throwsA(isA<VcdiffException>()),
-            reason: 'Expected VcdiffException for invalid input: $testName',
+            throwsA(isA<InvalidMagicException>()),
+            reason: 'Expected InvalidMagicException for $testName',
+          );
+        });
+      }
+
+      for (final testName in invalidVersionTests) {
+        test('$testName throws InvalidVersionException', () {
+          final testPath = '$testSuitePath/targeted-negative/$testName';
+          final source = File('$testPath/source').readAsBytesSync();
+          final delta = File('$testPath/delta.vcdiff').readAsBytesSync();
+
+          expect(
+            () => decode(source, delta),
+            throwsA(isA<InvalidVersionException>()),
+            reason: 'Expected InvalidVersionException for $testName',
+          );
+        });
+      }
+
+      for (final testName in invalidFormatTests) {
+        test('$testName throws InvalidFormatException', () {
+          final testPath = '$testSuitePath/targeted-negative/$testName';
+          final source = File('$testPath/source').readAsBytesSync();
+          final delta = File('$testPath/delta.vcdiff').readAsBytesSync();
+
+          expect(
+            () => decode(source, delta),
+            throwsA(isA<InvalidFormatException>()),
+            reason: 'Expected InvalidFormatException for $testName',
+          );
+        });
+      }
+
+      for (final testName in corruptedDataTests) {
+        test('$testName throws CorruptedDataException', () {
+          final testPath = '$testSuitePath/targeted-negative/$testName';
+          final source = File('$testPath/source').readAsBytesSync();
+          final delta = File('$testPath/delta.vcdiff').readAsBytesSync();
+
+          expect(
+            () => decode(source, delta),
+            throwsA(isA<CorruptedDataException>()),
+            reason: 'Expected CorruptedDataException for $testName',
           );
         });
       }
