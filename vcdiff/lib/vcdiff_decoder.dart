@@ -8,7 +8,7 @@
 /// ```dart
 /// import 'dart:io';
 /// import 'dart:typed_data';
-/// import 'package:vcdiff/vcdiff.dart';
+/// import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 ///
 /// void main() {
 ///   // Read files

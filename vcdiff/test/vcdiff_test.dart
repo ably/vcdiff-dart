@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:test/test.dart';
-import 'package:vcdiff/vcdiff.dart';
+import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   group('VCDIFF Decoder Tests', () {
