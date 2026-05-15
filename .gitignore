@@ -1,0 +1,11 @@
+# Dart/Pub
+.dart_tool/
+.packages
+pubspec.lock
+
+# Build
+build/
+
+# IDE
+.idea/
+.vscode/
