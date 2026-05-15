@@ -223,8 +223,7 @@ Window _parseWindow(Uint8List delta, int offset) {
     }
 
     // Read 4-byte checksum (big-endian)
-    checksum =
-        (deltaData[deltaOffset] << 24) |
+    checksum = (deltaData[deltaOffset] << 24) |
         (deltaData[deltaOffset + 1] << 16) |
         (deltaData[deltaOffset + 2] << 8) |
         deltaData[deltaOffset + 3];
