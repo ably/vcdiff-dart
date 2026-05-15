@@ -5,7 +5,7 @@ import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   group('VCDIFF Decoder Tests', () {
-    final testSuitePath = '../../vcdiff-tests';
+    final testSuitePath = '../vcdiff-tests';
 
     group('Targeted Positive Tests', () {
       final positiveTests = [
