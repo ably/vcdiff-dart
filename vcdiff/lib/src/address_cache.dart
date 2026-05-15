@@ -16,8 +16,8 @@ class AddressCache {
   int _addressOffset = 0;
 
   AddressCache({required this.nearSize, required this.sameSize})
-    : _near = List.filled(nearSize, 0),
-      _same = List.filled(sameSize * 256, 0);
+      : _near = List.filled(nearSize, 0),
+        _same = List.filled(sameSize * 256, 0);
 
   /// Resets the address cache for a new window with the given address data
   void reset(Uint8List addresses) {

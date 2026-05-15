@@ -1,0 +1,32 @@
+name: Release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+*'
+
+jobs:
+  publish:
+    permissions:
+      id-token: write # Required for authentication using OIDC
+    runs-on: ubuntu-latest
+    environment: pub.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+      - name: Copy root LICENSE and README into package
+        run: |
+          cp LICENSE vcdiff/LICENSE
+          cp README.md vcdiff/README.md
+      - uses: dart-lang/setup-dart@v1
+      - name: Install dependencies
+        run: dart pub get
+        working-directory: vcdiff
+      - name: Publish - dry run
+        run: dart pub publish --dry-run
+        working-directory: vcdiff
+      - name: Publish
+        run: dart pub publish --force
+        working-directory: vcdiff

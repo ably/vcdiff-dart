@@ -27,7 +27,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  vcdiff: ^0.1.0
+  vcdiff_decoder: ^0.1.0-dev.1
 ```
 
 ## Usage
@@ -36,7 +36,7 @@ dependencies:
 
 ```dart
 import 'dart:io';
-import 'package:vcdiff/vcdiff.dart';
+import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   // Read the source file
@@ -59,7 +59,7 @@ For decoding multiple deltas against the same source:
 
 ```dart
 import 'dart:io';
-import 'package:vcdiff/vcdiff.dart';
+import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   final source = File('original.txt').readAsBytesSync();
@@ -76,7 +76,7 @@ void main() {
 The decoder provides specific exception types for different error conditions:
 
 ```dart
-import 'package:vcdiff/vcdiff.dart';
+import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   try {
@@ -177,147 +177,4 @@ This project is licensed under the Apache 2 License.
 
 ## Contributing
 
-Contributions are welcomed. Please follow these guidelines.
-
-### Getting Started
-
-1. **Fork the repository** on GitHub
-2. **Clone your fork** with submodules:
-   ```bash
-   git clone --recursive https://github.com/YOUR_USERNAME/vcdiff-dart.git
-   cd vcdiff-dart/vcdiff
-   ```
-3. **Install dependencies**:
-   ```bash
-   dart pub get
-   ```
-4. **Create a feature branch**:
-   ```bash
-   git checkout -b feature/your-feature-name
-   ```
-5. **Make your changes** and commit them with clear messages
-6. **Run tests** to ensure everything works:
-   ```bash
-   dart test
-   ```
-7. **Submit a pull request** to the main repository
-
-### Development Standards
-
-#### Code Style
-- Follow [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines
-- Use `dart format .` to format code automatically
-- Keep functions focused and well-documented
-- Use descriptive variable and function names
-
-#### Testing
-- Write tests for all new features and bug fixes
-- Ensure all existing tests pass before submitting
-- Add fuzz tests for complex parsing logic
-- Aim for >90% code coverage
-
-#### Documentation
-- Update README.md for API changes
-- Add dartdoc comments for public APIs
-- Update CHANGELOG.md following [Keep a Changelog](https://keepachangelog.com/)
-- Include code examples for new features
-
-#### Commit Messages
-- Use clear, descriptive commit messages
-- Format: `type: description` (e.g., `feat: add support for custom code tables`)
-- Types: `feat`, `fix`, `docs`, `test`, `refactor`, `perf`, `chore`
-
-### Pre-submission Checklist
-
-Before submitting your pull request, verify:
-
-- [ ] `dart analyze` passes with no warnings
-- [ ] `dart format .` has been run
-- [ ] `dart test` passes all tests (100/100)
-- [ ] New code has test coverage
-- [ ] Documentation is updated
-- [ ] CHANGELOG.md is updated
-- [ ] Commit messages are clear and descriptive
-
-Run all checks at once:
-```bash
-dart analyze && dart format . && dart test
-```
-
-### Reporting Issues
-
-When reporting bugs, please include:
-
-- **Dart version**: Output of `dart --version`
-- **Operating system**: e.g., macOS 14.0, Ubuntu 22.04
-- **Minimal reproduction**: Smallest code that reproduces the issue
-- **Expected behavior**: What should happen
-- **Actual behavior**: What actually happens
-- **Sample files**: VCDIFF delta files if applicable (attach or link)
-
-Example:
-```dart
-import 'package:vcdiff/vcdiff.dart';
-
-void main() {
-  final source = Uint8List.fromList([1, 2, 3]);
-  final delta = Uint8List.fromList([...]); // Your delta
-  
-  // Expected: Should decode successfully
-  // Actual: Throws InvalidFormatException
-  final result = decode(source, delta);
-}
-```
-
-### Feature Requests
-
-When requesting new features:
-
-1. **Check existing issues** to avoid duplicates
-2. **Describe the use case**: Why is this feature needed?
-3. **Reference RFC 3284** if the feature relates to the spec
-4. **Consider backwards compatibility**: Will this break existing code?
-5. **Propose an API**: What should the interface look like?
-
-Example:
-```
-Title: Add support for VCD_CODETABLE (custom code tables)
-
-Use case: Need to decode VCDIFF files with custom instruction tables
-from a specific encoder.
-
-RFC reference: RFC 3284 Section 7 (Application-Defined Code Tables)
-
-Proposed API:
-```dart
-final codeTable = CodeTable.fromBytes(customTableData);
-final decoder = Decoder(source, codeTable: codeTable);
-```
-
-Impact: This is a new optional feature, no breaking changes.
-```
-
-### Development Setup
-
-#### Running Tests Continuously
-```bash
-dart test --watch
-```
-
-#### Running Specific Tests
-```bash
-dart test --name "varint"
-dart test test/fuzz_test.dart
-```
-
-#### Generating Coverage
-```bash
-dart test --coverage=coverage
-dart pub global activate coverage
-dart pub global run coverage:format_coverage \
-  --lcov \
-  --in=coverage \
-  --out=coverage.lcov \
-  --packages=.dart_tool/package_config.json \
-  --report-on=lib
-```
+Contributions are welcomed. See [CONTRIBUTING.md](CONTRIBUTING.md) for full guidelines on setting up a development environment, coding standards, and the pull request process.

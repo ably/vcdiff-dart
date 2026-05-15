@@ -3,7 +3,7 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:test/test.dart';
-import 'package:vcdiff/vcdiff.dart';
+import 'package:vcdiff_decoder/vcdiff_decoder.dart';
 
 void main() {
   group('Fuzz Tests', () {
@@ -174,16 +174,12 @@ void main() {
           final source = Uint8List(0);
 
           // Try deleting bytes at various positions
-          for (
-            int deleteCount = 1;
-            deleteCount <= 10 && deleteCount < validDelta.length;
-            deleteCount++
-          ) {
-            for (
-              int startPos = 0;
-              startPos < validDelta.length - deleteCount && startPos < 20;
-              startPos++
-            ) {
+          for (int deleteCount = 1;
+              deleteCount <= 10 && deleteCount < validDelta.length;
+              deleteCount++) {
+            for (int startPos = 0;
+                startPos < validDelta.length - deleteCount && startPos < 20;
+                startPos++) {
               final truncated = Uint8List.fromList([
                 ...validDelta.sublist(0, startPos),
                 ...validDelta.sublist(startPos + deleteCount),
