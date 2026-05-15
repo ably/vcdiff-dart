@@ -27,7 +27,7 @@ Add this to your package's `pubspec.yaml` file:
 
 ```yaml
 dependencies:
-  vcdiff_decoder: ^0.1.0-dev.1
+  vcdiff_decoder: ^0.1.0
 ```
 
 ## Usage
