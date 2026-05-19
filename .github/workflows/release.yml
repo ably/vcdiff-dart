@@ -11,7 +11,9 @@ jobs:
     permissions:
       id-token: write # Required for authentication using OIDC
     runs-on: ubuntu-latest
-    environment: pub.dev
+    environment:
+      name: pub.dev
+      url: https://pub.dev/packages/vcdiff_decoder
     steps:
       - uses: actions/checkout@v4
         with:
