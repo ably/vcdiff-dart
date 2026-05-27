@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     environment: pub.dev
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           submodules: true
@@ -25,7 +25,7 @@ jobs:
         run: |
           cp LICENSE vcdiff/LICENSE
           cp README.md vcdiff/README.md
-      - uses: dart-lang/setup-dart@v1
+      - uses: dart-lang/setup-dart@65eb853c7ba17dde3be364c3d2858773e7144260 # v1.7.2
       - name: Install dependencies
         run: dart pub get
         working-directory: vcdiff
